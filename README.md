@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-Com
 
-## Getting Started
+E-Com is an e-commerce application built with Next.js, Auth0, MongoDB, Tailwind CSS, and shadcn/ui.
 
-First, run the development server:
+## Assignment 1 — Authentication and User Management
+
+### Features
+
+- User registration, login, and logout with Auth0
+- Role-based authorization
+- Protected user and admin routes
+- User and admin dashboards
+- User profile management
+- Contact email and address updates
+- Persistent user profiles with MongoDB
+- Light and dark themes
+- Responsive user interface
+
+### Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Auth0
+- MongoDB
+
+### Getting Started
+
+Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+//npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env.local` file using `.env.example` as a reference and provide your Auth0 and MongoDB credentials.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Configure the following URLs in your Auth0 application:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Allowed Callback URLs: `http://localhost:3000/auth/callback`
+- Allowed Logout URLs: `http://localhost:3000`
+- Allowed Web Origins: `http://localhost:3000`
 
-## Learn More
+Start the development server:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+//npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open `http://localhost:3000` in your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Authorization
 
-## Deploy on Vercel
+Admin routes are restricted to users with the `Admin` or `SuperAdmin` role.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Auth0 must include the assigned roles in the ID token using the following custom claim:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`https://e-com.example.com/roles`
+
+Unauthorized users are redirected to the user dashboard. Unauthenticated users are redirected to login.
+
+### User Profile
+
+User profiles are stored in MongoDB and associated with the authenticated user's Auth0 ID.
+
+Users can view and update their name, contact email, and address. Updating the contact email does not change the Auth0 login email.
+
+### Theming
+
+The application supports light and dark themes. Theme preferences are persisted using cookies.
+
+### Code Quality
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
